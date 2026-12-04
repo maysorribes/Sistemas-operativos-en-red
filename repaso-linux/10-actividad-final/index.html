@@ -11,7 +11,7 @@
       
       
       
-        <link rel="prev" href="../10-permisos-especiales/">
+        <link rel="prev" href="../09-permisos/">
       
       
       
@@ -267,8 +267,6 @@
       
         
           
-        
-      
         
       
         
@@ -601,34 +599,6 @@
                 
   
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../10-permisos-especiales/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    10. Permisos especiales: SUID, SGID y sticky bit
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
     
   
   
@@ -706,72 +676,60 @@
 
 
 <h1 id="actividad-final-la-oficina-de-una-empresa">Actividad final: la oficina de una empresa<a class="headerlink" href="#actividad-final-la-oficina-de-una-empresa" title="Permanent link">&para;</a></h1>
-<p>Esta actividad junta todo el tema. Prepara un servidor para una pequeña empresa con dos departamentos. Entrega una memoria con cada comando, una captura del resultado y la respuesta a las preguntas.</p>
-<p><strong>Situación:</strong></p>
+<p>Esta actividad junta todo el tema. Vas a preparar un equipo para una pequeña empresa con dos departamentos. Entrega una memoria con cada comando, una captura del resultado y la respuesta a las preguntas.</p>
 <table>
 <thead>
 <tr>
 <th>Usuario</th>
 <th>Departamento</th>
-<th>Observaciones</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>ana</code></td>
 <td>Ventas</td>
-<td>Jefa de ventas: administra el grupo <code>ventas</code></td>
 </tr>
 <tr>
 <td><code>luis</code></td>
 <td>Ventas</td>
-<td></td>
 </tr>
 <tr>
 <td><code>eva</code></td>
 <td>Administración</td>
-<td></td>
 </tr>
 <tr>
 <td><code>raul</code></td>
 <td>Administración</td>
-<td>Contrato temporal hasta el 30/06/2027</td>
-</tr>
-<tr>
-<td><code>invitado</code></td>
-<td>Ninguno</td>
-<td>Solo consulta documentos públicos. No puede abrir un terminal</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Tareas:</strong></p>
 <ol>
 <li>Crea los grupos <code>ventas</code> y <code>admin</code>.</li>
-<li>Crea los cinco usuarios con su directorio personal, shell <code>/bin/bash</code> (salvo <code>invitado</code>), su nombre completo en el comentario y una contraseña. Haz que tengan que cambiarla la primera vez que entren.</li>
-<li>Añade cada usuario a su grupo como grupo secundario. Haz a <code>ana</code> administradora de <code>ventas</code>.</li>
-<li>Configura la cuenta de <code>raul</code> para que caduque el 30 de junio de 2027 y su contraseña cada 90 días.</li>
-<li>Crea esta estructura con un solo comando <code>mkdir</code>:</li>
-</ol>
-<p><div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>/srv/empresa
+<li>Crea los cuatro usuarios con <code>adduser</code> y añade cada uno a su grupo.</li>
+<li>
+<p>Crea esta estructura con un solo comando <code>mkdir</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>/srv/empresa
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── ventas
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── admin
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>└── publico
 </code></pre></div>
-6. Configura los permisos:
-   1. <code>ventas</code>: los de ventas leen, crean y modifican; nadie más entra. Los ficheros nuevos deben ser del grupo <code>ventas</code>, y nadie puede borrar los ficheros de un compañero.
-   2. <code>admin</code>: igual, para el grupo <code>admin</code>.
-   3. <code>publico</code>: todos los usuarios pueden leer; solo <code>ana</code> y <code>eva</code> pueden crear ficheros (pista: están en grupos distintos, así que necesitarás un grupo nuevo).
-7. Como <code>luis</code>, crea <code>/srv/empresa/ventas/clientes.txt</code> con cinco clientes y sus ciudades (<code>nombre:ciudad</code>). Comprueba su grupo.
-8. Con tuberías sobre <code>clientes.txt</code>: muestra los clientes ordenados alfabéticamente; muestra cuántos hay de cada ciudad; guarda solo las ciudades, sin repetir, en <code>ciudades.txt</code>.
-9. En <code>publico</code>, crea un enlace simbólico <code>clientes_ventas</code> a <code>clientes.txt</code>. Como <code>invitado</code>, intenta leerlo. ¿Puede? ¿Por qué?
-10. Prueba cada permiso del punto 6 con al menos un usuario que deba poder y otro que no. Guarda los mensajes de error en <code>/srv/empresa/pruebas_errores.txt</code> con <code>2&gt;&gt;</code>.
-11. Muestra con un solo comando los usuarios con UID mayor o igual que 1000 y su shell.
-12. <code>raul</code> se va de la empresa: borra su cuenta pero conserva sus ficheros, y haz que pasen a ser de <code>eva</code>.</p>
+</li>
+<li>
+<p>Pon a <code>ventas</code> el grupo <code>ventas</code> y a <code>admin</code> el grupo <code>admin</code>. Configura los permisos para que cada departamento pueda leer y crear ficheros en su directorio y los demás no puedan entrar.</p>
+</li>
+<li>Haz que en <code>publico</code> todos puedan entrar y leer, pero solo el administrador (con <code>sudo</code>) pueda crear ficheros.</li>
+<li>Como <code>luis</code>, crea en <code>/srv/empresa/ventas</code> el fichero <code>clientes.txt</code> con cinco clientes y su ciudad, uno por línea (<code>nombre:ciudad</code>).</li>
+<li>Con tuberías sobre <code>clientes.txt</code>: muestra los clientes en orden alfabético; muestra cuántos clientes hay; guarda en <code>ciudades.txt</code> solo las ciudades, sin repetir.</li>
+<li>Copia <code>clientes.txt</code> a <code>/srv/empresa/publico</code> y crea en tu directorio personal un enlace simbólico a esa copia.</li>
+<li>Comprueba los permisos: entra como <code>eva</code> e intenta entrar en <code>ventas</code>; entra como <code>ana</code> e intenta leer <code>clientes.txt</code>. Guarda los mensajes de error en un fichero con <code>2&gt;</code>.</li>
+<li><code>raul</code> se va de la empresa: borra su usuario y su directorio personal.</li>
+</ol>
 <p><strong>Preguntas:</strong></p>
 <ul>
-<li>¿Por qué <code>invitado</code> no puede abrir un terminal? ¿Dónde se ve?</li>
-<li>¿Qué permiso octal has puesto a cada directorio de <code>/srv/empresa</code>? Justifícalo.</li>
-<li>¿Qué habría pasado en el punto 7 sin el SGID en el directorio <code>ventas</code>?</li>
+<li>¿Qué permisos en números has puesto a cada directorio de <code>/srv/empresa</code>? ¿Por qué?</li>
+<li>¿En qué fichero puedes ver a qué grupos pertenece cada usuario?</li>
+<li>¿Qué diferencia hay entre <code>usermod -G</code> y <code>usermod -aG</code>?</li>
 </ul>
 
 
@@ -808,7 +766,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Pie" >
         
           
-          <a href="../10-permisos-especiales/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: 10. Permisos especiales: SUID, SGID y sticky bit">
+          <a href="../09-permisos/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: 9. Permisos">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -818,7 +776,7 @@
                 Anterior
               </span>
               <div class="md-ellipsis">
-                10. Permisos especiales: SUID, SGID y sticky bit
+                9. Permisos
               </div>
             </div>
           </a>

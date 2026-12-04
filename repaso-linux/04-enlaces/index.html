@@ -291,8 +291,6 @@
       
         
       
-        
-      
     
     
     
@@ -686,35 +684,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../10-permisos-especiales/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    10. Permisos especiales: SUID, SGID y sticky bit
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../11-actividad-final/" class="md-nav__link">
+      <a href="../10-actividad-final/" class="md-nav__link">
         
   
   
@@ -819,7 +789,7 @@
 
 
 <h1 id="4-enlaces-duros-y-simbolicos">4. Enlaces duros y simbólicos<a class="headerlink" href="#4-enlaces-duros-y-simbolicos" title="Permanent link">&para;</a></h1>
-<p>Un directorio no guarda los ficheros: guarda <strong>entradas</strong> que apuntan a ellos. Cada fichero tiene un <strong>inodo</strong>, un número que lo identifica en el disco y que guarda sus datos (propietario, permisos, tamaño, dónde están sus bloques). Una entrada de directorio es solo un nombre unido a un inodo. Por eso un mismo fichero puede tener varios nombres.</p>
+<p>Un enlace es otro nombre para llegar a un fichero. Cada fichero tiene un número que lo identifica en el disco, el <strong>inodo</strong>, que se puede ver con <code>ls -i</code>. Hay dos tipos de enlace.</p>
 <h2 id="enlace-duro">Enlace duro<a class="headerlink" href="#enlace-duro" title="Permanent link">&para;</a></h2>
 <p>Es otro nombre para el mismo inodo. Se crea con <code>ln fichero_existente nombre_nuevo</code>.</p>
 <ul>
@@ -827,15 +797,14 @@
 <li>Ninguno es "el original": los dos valen lo mismo.</li>
 <li><code>ls -l</code> muestra en la segunda columna cuántos nombres tiene el fichero (el <strong>contador de enlaces</strong>).</li>
 <li><code>rm</code> borra un nombre. El fichero desaparece del disco cuando el contador llega a 0.</li>
-<li>Limitaciones: no se puede hacer a un directorio, ni a un fichero de otra partición.</li>
+<li>No se puede hacer a un directorio.</li>
 </ul>
 <h2 id="enlace-simbolico">Enlace simbólico<a class="headerlink" href="#enlace-simbolico" title="Permanent link">&para;</a></h2>
 <p>Es un fichero pequeño que contiene la <strong>ruta</strong> de otro fichero, como un acceso directo de Windows. Se crea con <code>ln -s destino nombre_enlace</code>.</p>
 <ul>
 <li>Tiene su propio inodo. En <code>ls -l</code> empieza por <code>l</code> y muestra hacia dónde apunta: <code>web -&gt; /var/www/html</code>.</li>
-<li>Puede apuntar a directorios y a ficheros de otras particiones.</li>
+<li>Puede apuntar también a directorios.</li>
 <li>Si se borra el fichero al que apunta, el enlace queda <strong>roto</strong>: sigue existiendo, pero no lleva a ningún sitio.</li>
-<li>Si el destino es una ruta relativa, se interpreta desde el directorio donde está el enlace. Por eso suele ser más seguro usar rutas absolutas.</li>
 </ul>
 <table>
 <thead>
@@ -862,11 +831,6 @@
 <td>Sí</td>
 </tr>
 <tr>
-<td>A otra partición</td>
-<td>No</td>
-<td>Sí</td>
-</tr>
-<tr>
 <td>Si se borra el original</td>
 <td>El fichero sigue accesible por el enlace</td>
 <td>El enlace queda roto</td>
@@ -883,8 +847,6 @@
 <li>Compara con <code>ls -li</code> los inodos de <code>nombre.txt</code> y <code>acceso.txt</code>. ¿Son iguales? ¿Qué tamaño tiene <code>acceso.txt</code> y por qué?</li>
 <li>Borra <code>nombre.txt</code>. ¿Puedes leer el contenido por <code>nombre_enlace.txt</code>? ¿Y por <code>acceso.txt</code>? Explica por qué.</li>
 <li>Crea un enlace simbólico <code>roto</code> a un fichero que no existe (<code>fantasma.txt</code>) y ejecuta <code>echo hola &gt; roto</code>. ¿Qué ha pasado? Compruébalo con <code>ls -l</code>.</li>
-<li>Crea en tu directorio personal un enlace simbólico <code>logs</code> que apunte a <code>/var/log</code>. Entra con <code>cd logs</code> y ejecuta <code>pwd</code> y <code>pwd -P</code>. ¿Qué diferencia hay?</li>
-<li>Intenta crear un enlace duro a <code>/var/log</code>. ¿Qué error da?</li>
 </ol>
 
 

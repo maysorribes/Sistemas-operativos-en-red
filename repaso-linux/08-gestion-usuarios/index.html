@@ -291,8 +291,6 @@
       
         
       
-        
-      
     
     
     
@@ -610,10 +608,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#crear-usuarios-adduser-y-useradd" class="md-nav__link">
+  <a href="#usuarios" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Crear usuarios: adduser y useradd
+        Usuarios
       
     </span>
   </a>
@@ -621,10 +619,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#contrasenas-y-caducidad-passwd-y-chage" class="md-nav__link">
+  <a href="#grupos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Contraseñas y caducidad: passwd y chage
+        Grupos
       
     </span>
   </a>
@@ -632,32 +630,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#modificar-y-borrar-usuarios-usermod-userdel-deluser" class="md-nav__link">
+  <a href="#consultar-y-cambiar-de-usuario" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Modificar y borrar usuarios: usermod, userdel, deluser
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#grupos-groupadd-groupmod-groupdel-gpasswd" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Grupos: groupadd, groupmod, groupdel, gpasswd
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#consultar-y-cambiar-de-identidad" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Consultar y cambiar de identidad
+        Consultar y cambiar de usuario
       
     </span>
   </a>
@@ -719,35 +695,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../10-permisos-especiales/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    10. Permisos especiales: SUID, SGID y sticky bit
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../11-actividad-final/" class="md-nav__link">
+      <a href="../10-actividad-final/" class="md-nav__link">
         
   
   
@@ -802,10 +750,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#crear-usuarios-adduser-y-useradd" class="md-nav__link">
+  <a href="#usuarios" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Crear usuarios: adduser y useradd
+        Usuarios
       
     </span>
   </a>
@@ -813,10 +761,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#contrasenas-y-caducidad-passwd-y-chage" class="md-nav__link">
+  <a href="#grupos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Contraseñas y caducidad: passwd y chage
+        Grupos
       
     </span>
   </a>
@@ -824,32 +772,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#modificar-y-borrar-usuarios-usermod-userdel-deluser" class="md-nav__link">
+  <a href="#consultar-y-cambiar-de-usuario" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Modificar y borrar usuarios: usermod, userdel, deluser
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#grupos-groupadd-groupmod-groupdel-gpasswd" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Grupos: groupadd, groupmod, groupdel, gpasswd
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#consultar-y-cambiar-de-identidad" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Consultar y cambiar de identidad
+        Consultar y cambiar de usuario
       
     </span>
   </a>
@@ -885,62 +811,8 @@
 
 
 <h1 id="8-gestionar-usuarios-y-grupos">8. Gestionar usuarios y grupos<a class="headerlink" href="#8-gestionar-usuarios-y-grupos" title="Permanent link">&para;</a></h1>
-<p>Casi todos estos comandos cambian ficheros de <code>/etc</code>, así que se ejecutan con <code>sudo</code>.</p>
-<h2 id="crear-usuarios-adduser-y-useradd">Crear usuarios: <code>adduser</code> y <code>useradd</code><a class="headerlink" href="#crear-usuarios-adduser-y-useradd" title="Permanent link">&para;</a></h2>
-<ul>
-<li><code>adduser nombre</code> (Debian/Ubuntu) es <strong>interactivo</strong>: crea el usuario, su grupo primario y su directorio personal, copia <code>/etc/skel</code> y pide la contraseña y los datos personales. Es el cómodo para crear personas.</li>
-<li><code>useradd</code> es el comando de <strong>bajo nivel</strong> y se usa en scripts. En Ubuntu, sin opciones solo añade la línea a <code>passwd</code>, <code>shadow</code> y <code>group</code>: no crea el directorio personal, no pone contraseña y deja <code>/bin/sh</code> como shell.</li>
-</ul>
-<table>
-<thead>
-<tr>
-<th>Opción de <code>useradd</code></th>
-<th>Qué hace</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>-m</code></td>
-<td>Crea el directorio personal y copia <code>/etc/skel</code></td>
-</tr>
-<tr>
-<td><code>-d ruta</code></td>
-<td>Directorio personal distinto de <code>/home/nombre</code></td>
-</tr>
-<tr>
-<td><code>-s shell</code></td>
-<td>Shell del usuario (<code>-s /bin/bash</code>)</td>
-</tr>
-<tr>
-<td><code>-u UID</code></td>
-<td>UID concreto</td>
-</tr>
-<tr>
-<td><code>-g grupo</code></td>
-<td>Grupo primario</td>
-</tr>
-<tr>
-<td><code>-G g1,g2</code></td>
-<td>Grupos secundarios</td>
-</tr>
-<tr>
-<td><code>-c "texto"</code></td>
-<td>Comentario (nombre completo)</td>
-</tr>
-<tr>
-<td><code>-e AAAA-MM-DD</code></td>
-<td>Fecha de caducidad de la cuenta</td>
-</tr>
-<tr>
-<td><code>-D</code></td>
-<td>Muestra los valores por defecto (están en <code>/etc/default/useradd</code>)</td>
-</tr>
-</tbody>
-</table>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>useradd<span class="w"> </span>-m<span class="w"> </span>-s<span class="w"> </span>/bin/bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">"Juan Pérez"</span><span class="w"> </span>-G<span class="w"> </span>contables<span class="w"> </span>juan
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>sudo<span class="w"> </span>passwd<span class="w"> </span>juan
-</code></pre></div>
-<h2 id="contrasenas-y-caducidad-passwd-y-chage">Contraseñas y caducidad: <code>passwd</code> y <code>chage</code><a class="headerlink" href="#contrasenas-y-caducidad-passwd-y-chage" title="Permanent link">&para;</a></h2>
+<p>Estos comandos cambian ficheros de <code>/etc</code>, así que se ejecutan con <code>sudo</code>.</p>
+<h2 id="usuarios">Usuarios<a class="headerlink" href="#usuarios" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -950,95 +822,37 @@
 </thead>
 <tbody>
 <tr>
-<td><code>passwd</code></td>
-<td>Cambia tu propia contraseña</td>
+<td><code>sudo adduser juan</code></td>
+<td>Crea el usuario <code>juan</code>, su grupo y su directorio personal, y pide la contraseña y sus datos</td>
 </tr>
 <tr>
-<td><code>sudo passwd usuario</code></td>
-<td>Pone o cambia la contraseña de otro usuario</td>
+<td><code>sudo useradd -m -s /bin/bash juan</code></td>
+<td>También crea usuarios, pero no pregunta nada: hay que indicarlo todo con opciones (<code>-m</code> crea el directorio personal, <code>-s</code> indica el shell). Se usa en scripts</td>
 </tr>
 <tr>
-<td><code>sudo passwd -l usuario</code></td>
-<td>Bloquea la cuenta (pone <code>!</code> delante del hash en <code>shadow</code>)</td>
+<td><code>sudo passwd juan</code></td>
+<td>Pone o cambia la contraseña de <code>juan</code>. Sin nombre, cambias la tuya</td>
 </tr>
 <tr>
-<td><code>sudo passwd -u usuario</code></td>
-<td>Desbloquea la cuenta</td>
+<td><code>sudo passwd -l juan</code></td>
+<td>Bloquea la cuenta. Con <code>-u</code> la desbloquea</td>
 </tr>
 <tr>
-<td><code>sudo passwd -e usuario</code></td>
-<td>Obliga a cambiar la contraseña en el próximo inicio de sesión</td>
+<td><code>sudo usermod -aG ventas juan</code></td>
+<td>Añade a <code>juan</code> al grupo <code>ventas</code> como grupo secundario</td>
 </tr>
-<tr>
-<td><code>sudo chage -l usuario</code></td>
-<td>Muestra la caducidad de la contraseña y de la cuenta</td>
-</tr>
-<tr>
-<td><code>sudo chage -M 90 usuario</code></td>
-<td>La contraseña vale como máximo 90 días</td>
-</tr>
-<tr>
-<td><code>sudo chage -m 1 usuario</code></td>
-<td>Hay que esperar al menos 1 día entre cambios</td>
-</tr>
-<tr>
-<td><code>sudo chage -W 7 usuario</code></td>
-<td>Avisa 7 días antes de que caduque</td>
-</tr>
-<tr>
-<td><code>sudo chage -E 2027-06-30 usuario</code></td>
-<td>La cuenta caduca ese día</td>
-</tr>
-</tbody>
-</table>
-<h2 id="modificar-y-borrar-usuarios-usermod-userdel-deluser">Modificar y borrar usuarios: <code>usermod</code>, <code>userdel</code>, <code>deluser</code><a class="headerlink" href="#modificar-y-borrar-usuarios-usermod-userdel-deluser" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Comando</th>
-<th>Qué hace</th>
-</tr>
-</thead>
-<tbody>
 <tr>
 <td><code>sudo usermod -s /bin/bash juan</code></td>
-<td>Cambia el shell</td>
-</tr>
-<tr>
-<td><code>sudo usermod -g ventas juan</code></td>
-<td>Cambia el grupo primario</td>
-</tr>
-<tr>
-<td><code>sudo usermod -aG ventas,disk juan</code></td>
-<td><strong>Añade</strong> grupos secundarios. Sin <code>-a</code>, <code>-G</code> <strong>sustituye</strong> todos los grupos secundarios por los indicados</td>
-</tr>
-<tr>
-<td><code>sudo usermod -d /home/nuevo -m juan</code></td>
-<td>Cambia el directorio personal y mueve su contenido</td>
-</tr>
-<tr>
-<td><code>sudo usermod -l juanito juan</code></td>
-<td>Cambia el nombre de usuario</td>
-</tr>
-<tr>
-<td><code>sudo usermod -L juan</code> / <code>-U</code></td>
-<td>Bloquea / desbloquea la cuenta</td>
-</tr>
-<tr>
-<td><code>sudo userdel juan</code></td>
-<td>Borra el usuario, pero deja su directorio personal</td>
+<td>Cambia el shell de <code>juan</code></td>
 </tr>
 <tr>
 <td><code>sudo userdel -r juan</code></td>
-<td>Borra el usuario y su directorio personal</td>
-</tr>
-<tr>
-<td><code>chfn</code> / <code>chsh</code></td>
-<td>Cambian los datos personales / el shell del propio usuario</td>
+<td>Borra el usuario y su directorio personal. Sin <code>-r</code>, el directorio se queda</td>
 </tr>
 </tbody>
 </table>
-<h2 id="grupos-groupadd-groupmod-groupdel-gpasswd">Grupos: <code>groupadd</code>, <code>groupmod</code>, <code>groupdel</code>, <code>gpasswd</code><a class="headerlink" href="#grupos-groupadd-groupmod-groupdel-gpasswd" title="Permanent link">&para;</a></h2>
+<p>Cuidado con <code>usermod -G</code> sin la <code>a</code>: en vez de añadir el grupo, <strong>sustituye</strong> todos los grupos secundarios del usuario por los que indiques.</p>
+<h2 id="grupos">Grupos<a class="headerlink" href="#grupos" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1048,37 +862,25 @@
 </thead>
 <tbody>
 <tr>
-<td><code>sudo groupadd contables</code></td>
-<td>Crea un grupo. Con <code>-g 1500</code> le da un GID concreto</td>
+<td><code>sudo groupadd ventas</code></td>
+<td>Crea el grupo <code>ventas</code></td>
 </tr>
 <tr>
-<td><code>sudo groupmod -n contabilidad contables</code></td>
-<td>Cambia el nombre del grupo. Con <code>-g</code> cambia el GID</td>
+<td><code>sudo groupdel ventas</code></td>
+<td>Borra el grupo</td>
 </tr>
 <tr>
-<td><code>sudo groupdel contables</code></td>
-<td>Borra el grupo. No se puede si es el grupo primario de algún usuario</td>
+<td><code>sudo adduser juan ventas</code></td>
+<td>Añade a <code>juan</code> al grupo <code>ventas</code> (igual que <code>usermod -aG</code>)</td>
 </tr>
 <tr>
-<td><code>sudo gpasswd -a juan contables</code></td>
-<td>Añade a juan al grupo (también <code>sudo adduser juan contables</code>)</td>
-</tr>
-<tr>
-<td><code>sudo gpasswd -d juan contables</code></td>
-<td>Quita a juan del grupo (también <code>sudo deluser juan contables</code>)</td>
-</tr>
-<tr>
-<td><code>sudo gpasswd -A pepe contables</code></td>
-<td>Hace a pepe administrador del grupo: podrá añadir y quitar miembros sin <code>sudo</code></td>
-</tr>
-<tr>
-<td><code>sudo gpasswd contables</code></td>
-<td>Pone una contraseña al grupo</td>
+<td><code>sudo deluser juan ventas</code></td>
+<td>Quita a <code>juan</code> del grupo <code>ventas</code></td>
 </tr>
 </tbody>
 </table>
-<p>Los cambios de grupo no afectan a las sesiones ya abiertas: el usuario tiene que cerrar sesión y volver a entrar (o usar <code>newgrp</code>).</p>
-<h2 id="consultar-y-cambiar-de-identidad">Consultar y cambiar de identidad<a class="headerlink" href="#consultar-y-cambiar-de-identidad" title="Permanent link">&para;</a></h2>
+<p>Un usuario al que añades a un grupo tiene que cerrar la sesión y volver a entrar para que el cambio le afecte.</p>
+<h2 id="consultar-y-cambiar-de-usuario">Consultar y cambiar de usuario<a class="headerlink" href="#consultar-y-cambiar-de-usuario" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1093,56 +895,37 @@
 </tr>
 <tr>
 <td><code>id [usuario]</code></td>
-<td>Muestra UID, grupo primario y grupos secundarios</td>
+<td>Muestra el UID, el grupo principal y los grupos secundarios</td>
 </tr>
 <tr>
 <td><code>groups [usuario]</code></td>
 <td>Muestra los grupos del usuario</td>
 </tr>
 <tr>
-<td><code>who</code> / <code>w</code></td>
-<td>Muestra quién tiene una sesión abierta (<code>w</code> también qué está haciendo)</td>
-</tr>
-<tr>
-<td><code>last</code></td>
-<td>Muestra los últimos inicios de sesión</td>
-</tr>
-<tr>
-<td><code>su usuario</code></td>
-<td>Abre una sesión como otro usuario (pide <strong>su</strong> contraseña) sin cambiar de directorio ni cargar su entorno</td>
+<td><code>who</code></td>
+<td>Muestra quién tiene una sesión abierta</td>
 </tr>
 <tr>
 <td><code>su - usuario</code></td>
-<td>Igual, pero como un inicio de sesión completo: va a su directorio personal y carga su entorno</td>
+<td>Abre una sesión como otro usuario (pide <strong>su</strong> contraseña). Se sale con <code>exit</code></td>
 </tr>
 <tr>
 <td><code>sudo comando</code></td>
-<td>Ejecuta el comando como root. Pide <strong>tu</strong> contraseña. Solo pueden usarlo los usuarios del grupo <code>sudo</code> (se configura en <code>/etc/sudoers</code>, que se edita con <code>visudo</code>)</td>
-</tr>
-<tr>
-<td><code>sudo -i</code></td>
-<td>Abre una sesión de root</td>
-</tr>
-<tr>
-<td><code>newgrp grupo</code></td>
-<td>Abre un shell en el que tu grupo primario es otro. Si no eres miembro, pide la contraseña del grupo. Se sale con <code>exit</code></td>
+<td>Ejecuta un comando como administrador. Pide <strong>tu</strong> contraseña y solo funciona si estás en el grupo <code>sudo</code></td>
 </tr>
 </tbody>
 </table>
 <h2 id="actividades-8">Actividades 8<a class="headerlink" href="#actividades-8" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Crea los usuarios <code>pepe</code> y <code>maria</code> con <code>adduser</code>. Crea a <code>juan</code> con <code>useradd</code> sin opciones.</li>
-<li>Compara las líneas de los tres en <code>/etc/passwd</code> y <code>/etc/shadow</code>, y mira si tienen directorio en <code>/home</code>. ¿Qué le falta a <code>juan</code>?</li>
-<li>Completa la cuenta de <code>juan</code> con <code>usermod</code> y <code>passwd</code>: shell <code>/bin/bash</code>, directorio personal <code>/home/juan</code> con el contenido de <code>/etc/skel</code> (créalo y cópialo tú) y contraseña. Pon como propietario del directorio a juan con <code>chown -R juan:juan /home/juan</code>.</li>
-<li>Inicia sesión como cada usuario con <code>su - nombre</code> y comprueba con <code>pwd</code>, <code>whoami</code> e <code>id</code> que todo es correcto.</li>
-<li>Crea el grupo <code>contables</code>. Añade a <code>juan</code> y a <code>pepe</code> como miembros secundarios. Comprueba los cambios en <code>/etc/group</code> y con <code>id</code>.</li>
-<li>Haz a <code>pepe</code> administrador del grupo <code>contables</code>. Entra como <code>pepe</code> y añade a <code>maria</code> sin usar <code>sudo</code>. Después quítala. ¿Dónde se guarda que <code>pepe</code> es el administrador?</li>
-<li>Ejecuta <code>sudo usermod -G contables maria</code> y después <code>id maria</code>. Repite con <code>sudo usermod -G sudo maria</code> (sin <code>-a</code>). ¿Sigue <code>maria</code> en <code>contables</code>? ¿Qué ha pasado?</li>
-<li>Pon una contraseña al grupo <code>contables</code>. Entra como <code>maria</code> (que no es del grupo), crea un fichero y mira su grupo con <code>ls -l</code>. Ejecuta <code>newgrp contables</code>, crea otro fichero y compáralos. Usa <code>id</code> antes y después de <code>newgrp</code>.</li>
-<li>Configura que la contraseña de <code>maria</code> caduque cada 60 días, con 5 días de aviso, y que su cuenta caduque el 30 de junio de 2027. Comprueba con <code>chage -l maria</code>.</li>
-<li>Bloquea la cuenta de <code>juan</code> y comprueba en <code>/etc/shadow</code> el cambio. Intenta entrar con <code>su - juan</code>. Desbloquéala.</li>
-<li>Entra como <code>pepe</code> e intenta ejecutar <code>sudo apt update</code>. ¿Qué pasa? Añádelo al grupo <code>sudo</code> con tu usuario y vuelve a probar (recuerda volver a iniciar sesión como <code>pepe</code>).</li>
-<li>Borra a <code>juan</code> conservando su directorio personal. Mira con <code>ls -l /home</code> de quién son ahora sus ficheros. ¿Por qué aparece un número?</li>
+<li>Crea los usuarios <code>pepe</code> y <code>maria</code> con <code>adduser</code>, y el usuario <code>juan</code> con <code>useradd -m -s /bin/bash</code>. Ponle contraseña a <code>juan</code> con <code>passwd</code>.</li>
+<li>Busca las líneas de los tres en <code>/etc/passwd</code> y comprueba que tienen su directorio en <code>/home</code>. ¿Qué UID tiene cada uno?</li>
+<li>Crea <code>juan2</code> con <code>useradd</code> sin opciones. Compáralo con <code>juan</code>: ¿tiene directorio personal? ¿Qué shell tiene? Bórralo después.</li>
+<li>Entra como cada usuario con <code>su - nombre</code> y comprueba con <code>whoami</code>, <code>pwd</code> e <code>id</code> que todo es correcto.</li>
+<li>Crea el grupo <code>contables</code> y añade a <code>juan</code> y a <code>pepe</code>. Compruébalo en <code>/etc/group</code> y con <code>id</code>.</li>
+<li>Ejecuta <code>sudo usermod -G sudo pepe</code> (sin la <code>a</code>) y después <code>id pepe</code>. ¿Sigue <code>pepe</code> en <code>contables</code>? ¿Qué ha pasado? Vuelve a dejarlo bien.</li>
+<li>Bloquea la cuenta de <code>juan</code> e intenta entrar con <code>su - juan</code>. Desbloquéala y vuelve a probar.</li>
+<li>Entra como <code>maria</code> e intenta ejecutar <code>sudo apt update</code>. ¿Qué ocurre? ¿Por qué tu usuario sí puede?</li>
+<li>Borra a <code>juan</code> sin la opción <code>-r</code>. Mira con <code>ls -l /home</code> de quién son ahora sus ficheros. ¿Por qué aparece un número en lugar del nombre?</li>
 </ol>
 
 

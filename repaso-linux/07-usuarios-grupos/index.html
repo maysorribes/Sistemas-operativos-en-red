@@ -291,8 +291,6 @@
       
         
       
-        
-      
     
     
     
@@ -593,10 +591,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#grupo-primario-y-grupos-secundarios" class="md-nav__link">
+  <a href="#grupo-principal-y-grupos-secundarios" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Grupo primario y grupos secundarios
+        Grupo principal y grupos secundarios
       
     </span>
   </a>
@@ -604,43 +602,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#los-ficheros-donde-se-guarda-todo" class="md-nav__link">
+  <a href="#donde-se-guardan" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Los ficheros donde se guarda todo
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#etcpasswd" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        /etc/passwd
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#etcshadow" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        /etc/shadow
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#etcgroup" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        /etc/group
+        Dónde se guardan
       
     </span>
   </a>
@@ -730,35 +695,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../10-permisos-especiales/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    10. Permisos especiales: SUID, SGID y sticky bit
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../11-actividad-final/" class="md-nav__link">
+      <a href="../10-actividad-final/" class="md-nav__link">
         
   
   
@@ -824,10 +761,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#grupo-primario-y-grupos-secundarios" class="md-nav__link">
+  <a href="#grupo-principal-y-grupos-secundarios" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Grupo primario y grupos secundarios
+        Grupo principal y grupos secundarios
       
     </span>
   </a>
@@ -835,43 +772,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#los-ficheros-donde-se-guarda-todo" class="md-nav__link">
+  <a href="#donde-se-guardan" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Los ficheros donde se guarda todo
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#etcpasswd" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        /etc/passwd
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#etcshadow" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        /etc/shadow
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#etcgroup" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        /etc/group
+        Dónde se guardan
       
     </span>
   </a>
@@ -907,7 +811,7 @@
 
 
 <h1 id="7-usuarios-y-grupos">7. Usuarios y grupos<a class="headerlink" href="#7-usuarios-y-grupos" title="Permanent link">&para;</a></h1>
-<p>Linux identifica a cada usuario por un número, el <strong>UID</strong>, y comprueba quién es antes de dejarle entrar (con su login y su contraseña). Después, cada fichero y cada proceso queda asociado a un usuario: el que lo creó o lo lanzó. Los <strong>grupos</strong> reúnen usuarios para darles permisos a todos a la vez; cada grupo tiene su número, el <strong>GID</strong>.</p>
+<p>Linux identifica a cada usuario por un número, el <strong>UID</strong>, y le pide su login y su contraseña antes de dejarle entrar. Cada fichero y cada programa en marcha pertenece a un usuario: el que lo creó o lo lanzó. Los <strong>grupos</strong> reúnen usuarios para darles permisos a todos a la vez; cada grupo tiene su número, el <strong>GID</strong>.</p>
 <h2 id="tipos-de-usuario">Tipos de usuario<a class="headerlink" href="#tipos-de-usuario" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -928,64 +832,52 @@
 <tr>
 <td>De sistema</td>
 <td>1 a 999</td>
-<td>Ejecutan servicios. No son personas y normalmente no pueden iniciar sesión</td>
-<td><code>daemon</code>, <code>www-data</code>, <code>mail</code></td>
+<td>Los usan los servicios del sistema. No son personas y no inician sesión</td>
+<td><code>daemon</code>, <code>www-data</code></td>
 </tr>
 <tr>
 <td>Normales</td>
 <td>1000 en adelante</td>
-<td>Personas que usan el equipo, con privilegios limitados</td>
+<td>Personas que usan el equipo</td>
 <td><code>alumno</code>, <code>maria</code></td>
 </tr>
 </tbody>
 </table>
-<p>En Ubuntu la cuenta <code>root</code> está bloqueada. El usuario creado en la instalación administra el sistema con <code>sudo</code> (apartado 8).</p>
-<h2 id="grupo-primario-y-grupos-secundarios">Grupo primario y grupos secundarios<a class="headerlink" href="#grupo-primario-y-grupos-secundarios" title="Permanent link">&para;</a></h2>
+<p>En Ubuntu no se entra como <code>root</code>: el usuario creado en la instalación administra el sistema poniendo <code>sudo</code> delante de los comandos.</p>
+<h2 id="grupo-principal-y-grupos-secundarios">Grupo principal y grupos secundarios<a class="headerlink" href="#grupo-principal-y-grupos-secundarios" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Cada usuario tiene un <strong>grupo primario</strong>. Es el grupo que reciben los ficheros que crea. En Ubuntu, al crear un usuario se crea también un grupo con su mismo nombre.</li>
-<li>Además, puede estar en varios <strong>grupos secundarios</strong> y tiene los permisos de todos ellos.</li>
+<li>Cada usuario tiene un <strong>grupo principal</strong> (o primario). Los ficheros que crea son de ese grupo. En Ubuntu, al crear un usuario se crea también un grupo con su mismo nombre.</li>
+<li>Además, puede estar en otros <strong>grupos secundarios</strong> y tiene los permisos de todos ellos.</li>
 </ul>
-<h2 id="los-ficheros-donde-se-guarda-todo">Los ficheros donde se guarda todo<a class="headerlink" href="#los-ficheros-donde-se-guarda-todo" title="Permanent link">&para;</a></h2>
+<h2 id="donde-se-guardan">Dónde se guardan<a class="headerlink" href="#donde-se-guardan" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
 <th>Fichero</th>
 <th>Qué contiene</th>
-<th>Quién puede leerlo</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>/etc/passwd</code></td>
-<td>Los usuarios y sus datos, sin contraseñas</td>
-<td>Todos</td>
+<td>Los usuarios y sus datos (sin las contraseñas). Lo puede leer todo el mundo</td>
 </tr>
 <tr>
 <td><code>/etc/shadow</code></td>
-<td>Las contraseñas cifradas y su caducidad</td>
-<td>Solo <code>root</code></td>
+<td>Las contraseñas cifradas. Solo lo puede leer <code>root</code></td>
 </tr>
 <tr>
 <td><code>/etc/group</code></td>
-<td>Los grupos y sus miembros secundarios</td>
-<td>Todos</td>
-</tr>
-<tr>
-<td><code>/etc/gshadow</code></td>
-<td>Las contraseñas y los administradores de los grupos</td>
-<td>Solo <code>root</code></td>
+<td>Los grupos y sus miembros</td>
 </tr>
 <tr>
 <td><code>/etc/skel</code></td>
-<td>Directorio con los ficheros que se copian al home de cada usuario nuevo (<code>.bashrc</code>, <code>.profile</code>…)</td>
-<td>Todos</td>
+<td>Directorio con los ficheros que se copian al directorio personal de cada usuario nuevo</td>
 </tr>
 </tbody>
 </table>
-<p>Las contraseñas no se guardan tal cual, sino cifradas con una función de un solo sentido (un <em>hash</em>). Al iniciar sesión, el sistema cifra lo que escribes y compara el resultado con lo guardado. Conocer el hash no permite escribirlo como contraseña: se volvería a cifrar y no coincidiría. Aun así, <code>shadow</code> solo lo lee root para que nadie pueda probar contraseñas contra los hashes.</p>
-<h2 id="etcpasswd"><code>/etc/passwd</code><a class="headerlink" href="#etcpasswd" title="Permanent link">&para;</a></h2>
-<p>Una línea por usuario, con 7 campos separados por <code>:</code>.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>maria:x:1001:1001:María López,Aula 2:/home/maria:/bin/bash
+<p>Cada línea de <code>/etc/passwd</code> es un usuario, con 7 campos separados por <code>:</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>maria:x:1001:1001:María López:/home/maria:/bin/bash
 </code></pre></div>
 <table>
 <thead>
@@ -1004,7 +896,7 @@
 <tr>
 <td>2</td>
 <td><code>x</code></td>
-<td>La contraseña está en <code>/etc/shadow</code></td>
+<td>La contraseña está guardada en <code>/etc/shadow</code></td>
 </tr>
 <tr>
 <td>3</td>
@@ -1014,12 +906,12 @@
 <tr>
 <td>4</td>
 <td><code>1001</code></td>
-<td>GID del grupo primario</td>
+<td>GID del grupo principal</td>
 </tr>
 <tr>
 <td>5</td>
-<td><code>María López,Aula 2</code></td>
-<td>Comentario: nombre completo y otros datos (campo GECOS)</td>
+<td><code>María López</code></td>
+<td>Comentario, normalmente el nombre completo</td>
 </tr>
 <tr>
 <td>6</td>
@@ -1029,75 +921,21 @@
 <tr>
 <td>7</td>
 <td><code>/bin/bash</code></td>
-<td>Shell. Con <code>/usr/sbin/nologin</code> o <code>/bin/false</code> el usuario no puede abrir un terminal</td>
+<td>Shell. Si pone <code>/usr/sbin/nologin</code>, el usuario no puede abrir un terminal</td>
 </tr>
 </tbody>
 </table>
-<h2 id="etcshadow"><code>/etc/shadow</code><a class="headerlink" href="#etcshadow" title="Permanent link">&para;</a></h2>
-<p>Una línea por usuario, con 9 campos separados por <code>:</code>.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>maria:$y$j9T$Kd3...$Wq7...:20425:0:99999:7:::
+<p>Cada línea de <code>/etc/group</code> es un grupo: nombre, <code>x</code>, GID y la lista de miembros separados por comas.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>contables:x:1005:pepe,juan
 </code></pre></div>
-<table>
-<thead>
-<tr>
-<th>Campo</th>
-<th>Significado</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>Nombre de usuario</td>
-</tr>
-<tr>
-<td>2</td>
-<td>Contraseña cifrada. <code>!</code> o <code>*</code> delante: cuenta bloqueada o sin contraseña válida</td>
-</tr>
-<tr>
-<td>3</td>
-<td>Fecha del último cambio de contraseña, en días desde el 1 de enero de 1970</td>
-</tr>
-<tr>
-<td>4</td>
-<td>Días mínimos entre dos cambios de contraseña</td>
-</tr>
-<tr>
-<td>5</td>
-<td>Días máximos de validez de la contraseña</td>
-</tr>
-<tr>
-<td>6</td>
-<td>Días de aviso antes de que caduque</td>
-</tr>
-<tr>
-<td>7</td>
-<td>Días de gracia tras caducar antes de desactivar la cuenta</td>
-</tr>
-<tr>
-<td>8</td>
-<td>Fecha de caducidad de la cuenta, en días desde 1970</td>
-</tr>
-<tr>
-<td>9</td>
-<td>Reservado</td>
-</tr>
-</tbody>
-</table>
-<h2 id="etcgroup"><code>/etc/group</code><a class="headerlink" href="#etcgroup" title="Permanent link">&para;</a></h2>
-<p>Una línea por grupo, con 4 campos:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>contables:x:1005:pepe,juan
-</code></pre></div>
-<p>Nombre del grupo, contraseña (<code>x</code> = en <code>gshadow</code>), GID y lista de <strong>miembros secundarios</strong> separados por comas. Los usuarios que tienen ese grupo como primario no aparecen en la lista.</p>
 <h2 id="actividades-7">Actividades 7<a class="headerlink" href="#actividades-7" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Muestra la lista de usuarios con <code>getent passwd</code> y la de grupos con <code>getent group</code>. ¿Cuántos hay de cada? (usa <code>wc -l</code>).</li>
-<li>En <code>/etc/passwd</code>, localiza a <code>root</code>, a tu usuario y a dos usuarios de sistema. Explica en qué se diferencian sus UID, su directorio personal y su shell.</li>
-<li>Muestra solo el nombre y el UID de los usuarios normales (UID 1000 o mayor). Pista: <code>awk -F: '$3&gt;=1000' /etc/passwd</code>, o <code>grep</code> y <code>cut</code>.</li>
-<li>Ejecuta <code>ls -l /etc/passwd /etc/shadow /etc/group /etc/gshadow</code>. ¿Quién puede leer cada uno? Intenta leer <code>/etc/shadow</code> sin <code>sudo</code> y después con <code>sudo</code>.</li>
-<li>Localiza tu línea en <code>/etc/shadow</code>. ¿Qué fecha es la del campo 3? Calcúlala con <code>date -d "1970-01-01 +N days"</code> (cambiando N por el número).</li>
-<li>Busca en <code>/etc/group</code> los grupos secundarios de tu usuario. Compruébalo con el comando <code>groups</code>.</li>
-<li>Lista con <code>ls -la /etc/skel</code> qué ficheros recibirá cada usuario nuevo.</li>
-<li>Busca un proceso que pertenezca a un usuario de sistema con <code>ps aux</code> y anota su usuario y su nombre. Comprueba con <code>ls -l</code> quién es el propietario de <code>/etc/hostname</code> y de tu directorio personal.</li>
+<li>Muestra el contenido de <code>/etc/passwd</code> y de <code>/etc/group</code>. ¿Cuántos usuarios y cuántos grupos hay? (usa <code>wc -l</code>).</li>
+<li>En <code>/etc/passwd</code>, localiza a <code>root</code>, a tu usuario y a dos usuarios de sistema. ¿En qué se diferencian su UID, su directorio personal y su shell?</li>
+<li>Muestra solo el nombre y el shell de cada usuario con <code>cut</code>.</li>
+<li>Intenta ver <code>/etc/shadow</code> sin <code>sudo</code> y después con <code>sudo</code>. ¿Por qué no se puede leer sin <code>sudo</code>?</li>
+<li>Busca en <code>/etc/group</code> en qué grupos está tu usuario. Compruébalo con el comando <code>groups</code>.</li>
+<li>Mira con <code>ls -la /etc/skel</code> qué ficheros recibirá cada usuario nuevo.</li>
 </ol>
 
 

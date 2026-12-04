@@ -291,8 +291,6 @@
       
         
       
-        
-      
     
     
     
@@ -697,35 +695,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../10-permisos-especiales/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    10. Permisos especiales: SUID, SGID y sticky bit
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../11-actividad-final/" class="md-nav__link">
+      <a href="../10-actividad-final/" class="md-nav__link">
         
   
   
@@ -899,11 +869,6 @@
 <td><code>ls /noexiste 2&gt; errores.txt</code></td>
 </tr>
 <tr>
-<td><code>2&gt;&gt;</code></td>
-<td>Añade los errores al final del fichero</td>
-<td><code>find / -name '*.conf' 2&gt;&gt; errores.txt</code></td>
-</tr>
-<tr>
 <td><code>&amp;&gt;</code></td>
 <td>Envía salida y errores al mismo fichero</td>
 <td><code>ls /etc /noexiste &amp;&gt; todo.txt</code></td>
@@ -917,11 +882,6 @@
 <td><code>&lt;</code></td>
 <td>El comando lee de un fichero en vez de del teclado</td>
 <td><code>sort &lt; nombres.txt</code></td>
-</tr>
-<tr>
-<td><code>&gt;&amp;2</code></td>
-<td>Envía la salida normal al canal de errores</td>
-<td><code>echo "Falta un dato" &gt;&amp;2</code></td>
 </tr>
 </tbody>
 </table>
@@ -973,19 +933,9 @@
 <td>Cuenta líneas (<code>-l</code>), palabras (<code>-w</code>) o caracteres (<code>-c</code>)</td>
 <td><code>who &#124; wc -l</code></td>
 </tr>
-<tr>
-<td><code>paste</code></td>
-<td>Une línea a línea varios ficheros</td>
-<td><code>paste nombres.txt notas.txt</code></td>
-</tr>
-<tr>
-<td><code>tee fichero</code></td>
-<td>Escribe en un fichero y deja pasar los datos a la pantalla</td>
-<td><code>ls &#124; tee lista.txt</code></td>
-</tr>
 </tbody>
 </table>
-<p>Opciones útiles de <code>grep</code>: <code>-i</code> no distingue mayúsculas, <code>-v</code> muestra las líneas que <strong>no</strong> coinciden, <code>-c</code> cuenta las líneas, <code>-n</code> numera las líneas, <code>-r</code> busca dentro de un directorio y sus subdirectorios, <code>-l</code> muestra solo el nombre de los ficheros que coinciden.</p>
+<p>Opciones útiles de <code>grep</code>: <code>-i</code> no distingue mayúsculas, <code>-v</code> muestra las líneas que <strong>no</strong> coinciden, <code>-c</code> cuenta las líneas y <code>-n</code> las numera.</p>
 <h2 id="actividades-5">Actividades 5<a class="headerlink" href="#actividades-5" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Guarda en <code>~/repaso/listado.txt</code> el listado largo de <code>/etc</code>. Añade al final del mismo fichero el listado de <code>/home</code>. Comprueba con <code>tail</code> que están los dos.</li>
@@ -997,7 +947,7 @@
 <li>Muestra la línea 3 de <code>/etc/passwd</code> con una tubería.</li>
 <li>Con <code>/etc/passwd</code>: cuenta cuántos usuarios hay; muestra solo el nombre y el shell de cada uno; muestra solo los que usan <code>/bin/bash</code>.</li>
 <li>Muestra en mayúsculas el contenido de <code>colores.txt</code>.</li>
-<li>Crea <code>mifichero</code> con 6 líneas numeradas (<code>línea 1</code>, <code>línea 2</code>…). Guarda en <code>mitad.txt</code> la primera mitad. Guarda en <code>impares.txt</code> las líneas impares (pista: <code>grep</code> o <code>sed -n '1~2p'</code>).</li>
+<li>Crea <code>mifichero</code> con 6 líneas numeradas (<code>línea 1</code>, <code>línea 2</code>…). Guarda en <code>mitad.txt</code> la primera mitad. Guarda en <code>final.txt</code> las dos últimas.</li>
 <li>Ejecuta <code>sort ciudades.txt &gt; ciudades.txt</code>. ¿Qué contiene ahora el fichero? Explica por qué. Ordénalo correctamente.</li>
 </ol>
 

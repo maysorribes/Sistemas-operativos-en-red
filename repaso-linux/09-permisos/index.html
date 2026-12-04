@@ -14,7 +14,7 @@
         <link rel="prev" href="../08-gestion-usuarios/">
       
       
-        <link rel="next" href="../10-permisos-especiales/">
+        <link rel="next" href="../10-actividad-final/">
       
       
         
@@ -269,8 +269,6 @@
       
         
           
-        
-      
         
       
         
@@ -660,10 +658,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#como-decide-el-sistema" class="md-nav__link">
+  <a href="#cambiar-permisos-con-chmod-usando-letras" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Cómo decide el sistema
+        Cambiar permisos con chmod usando letras
       
     </span>
   </a>
@@ -671,10 +669,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#cambiar-permisos-con-chmod-modo-simbolico" class="md-nav__link">
+  <a href="#cambiar-permisos-con-chmod-usando-numeros" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Cambiar permisos con chmod: modo simbólico
+        Cambiar permisos con chmod usando números
       
     </span>
   </a>
@@ -682,32 +680,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#cambiar-permisos-con-chmod-modo-octal" class="md-nav__link">
+  <a href="#cambiar-propietario-y-grupo" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Cambiar permisos con chmod: modo octal
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#cambiar-propietario-y-grupo-chown-y-chgrp" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Cambiar propietario y grupo: chown y chgrp
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#la-mascara-umask" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        La máscara: umask
+        Cambiar propietario y grupo
       
     </span>
   </a>
@@ -741,35 +717,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../10-permisos-especiales/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    10. Permisos especiales: SUID, SGID y sticky bit
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../11-actividad-final/" class="md-nav__link">
+      <a href="../10-actividad-final/" class="md-nav__link">
         
   
   
@@ -846,10 +794,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#como-decide-el-sistema" class="md-nav__link">
+  <a href="#cambiar-permisos-con-chmod-usando-letras" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Cómo decide el sistema
+        Cambiar permisos con chmod usando letras
       
     </span>
   </a>
@@ -857,10 +805,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#cambiar-permisos-con-chmod-modo-simbolico" class="md-nav__link">
+  <a href="#cambiar-permisos-con-chmod-usando-numeros" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Cambiar permisos con chmod: modo simbólico
+        Cambiar permisos con chmod usando números
       
     </span>
   </a>
@@ -868,32 +816,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#cambiar-permisos-con-chmod-modo-octal" class="md-nav__link">
+  <a href="#cambiar-propietario-y-grupo" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Cambiar permisos con chmod: modo octal
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#cambiar-propietario-y-grupo-chown-y-chgrp" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Cambiar propietario y grupo: chown y chgrp
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#la-mascara-umask" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        La máscara: umask
+        Cambiar propietario y grupo
       
     </span>
   </a>
@@ -929,7 +855,7 @@
 
 
 <h1 id="9-permisos">9. Permisos<a class="headerlink" href="#9-permisos" title="Permanent link">&para;</a></h1>
-<p>Cada fichero y directorio tiene un <strong>propietario</strong>, un <strong>grupo</strong> y tres juegos de permisos: para el propietario (<code>u</code>), para los miembros del grupo (<code>g</code>) y para los demás (<code>o</code>). Cada juego dice si se puede leer (<code>r</code>), escribir (<code>w</code>) y ejecutar o atravesar (<code>x</code>).</p>
+<p>Cada fichero y directorio tiene un <strong>propietario</strong>, un <strong>grupo</strong> y tres juegos de permisos: para el propietario (<code>u</code>), para los usuarios del grupo (<code>g</code>) y para los demás (<code>o</code>). Cada juego dice si se puede leer (<code>r</code>), escribir (<code>w</code>) y ejecutar (<code>x</code>).</p>
 <h2 id="leer-los-permisos-con-ls-l">Leer los permisos con <code>ls -l</code><a class="headerlink" href="#leer-los-permisos-con-ls-l" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>-rw-r----- 1 maria contables 1520 dic  4 10:15 balance.ods
 </code></pre></div>
@@ -955,7 +881,7 @@
 <tr>
 <td>Grupo</td>
 <td><code>r--</code></td>
-<td>Los de <code>contables</code> solo pueden leer</td>
+<td>Los usuarios de <code>contables</code> solo pueden leer</td>
 </tr>
 <tr>
 <td>Otros</td>
@@ -963,19 +889,9 @@
 <td>Los demás no pueden hacer nada</td>
 </tr>
 <tr>
-<td>Enlaces</td>
-<td><code>1</code></td>
-<td>Número de nombres (enlaces duros) del fichero</td>
-</tr>
-<tr>
-<td>Usuario y grupo</td>
+<td>Propietario y grupo</td>
 <td><code>maria contables</code></td>
-<td>Propietario y grupo del fichero</td>
-</tr>
-<tr>
-<td>Tamaño, fecha, nombre</td>
-<td><code>1520 dic 4 10:15 balance.ods</code></td>
-<td>Bytes, última modificación y nombre</td>
+<td>De quién es el fichero y a qué grupo pertenece</td>
 </tr>
 </tbody>
 </table>
@@ -991,42 +907,27 @@
 <tbody>
 <tr>
 <td><code>r</code></td>
-<td>Leer el contenido</td>
-<td>Listar los nombres que contiene (<code>ls</code>)</td>
+<td>Ver el contenido</td>
+<td>Ver qué ficheros hay dentro (<code>ls</code>)</td>
 </tr>
 <tr>
 <td><code>w</code></td>
 <td>Modificar el contenido</td>
-<td>Crear, borrar y renombrar ficheros dentro (aunque no sean tuyos)</td>
+<td>Crear y borrar ficheros dentro</td>
 </tr>
 <tr>
 <td><code>x</code></td>
-<td>Ejecutarlo como programa o script</td>
-<td>Entrar (<code>cd</code>) y atravesarlo para llegar a lo que hay dentro</td>
+<td>Ejecutarlo (si es un programa o un script)</td>
+<td>Entrar en él (<code>cd</code>)</td>
 </tr>
 </tbody>
 </table>
-<p>Tres consecuencias que suelen confundir:</p>
-<ul>
-<li>Para borrar un fichero no hace falta permiso sobre el fichero, sino <code>w</code> (y <code>x</code>) sobre el <strong>directorio</strong> que lo contiene.</li>
-<li>Con <code>x</code> pero sin <code>r</code> en un directorio, puedes abrir un fichero si conoces su nombre, pero no puedes listar el directorio.</li>
-<li>Para llegar a un fichero necesitas <code>x</code> en <strong>todos</strong> los directorios de la ruta.</li>
-</ul>
-<h2 id="como-decide-el-sistema">Cómo decide el sistema<a class="headerlink" href="#como-decide-el-sistema" title="Permanent link">&para;</a></h2>
-<p>Los permisos se comprueban cuando un <strong>proceso</strong> intenta leer, escribir o ejecutar algo. Un proceso trabaja con la identidad del usuario que lo lanzó. El sistema mira, por este orden, y aplica <strong>solo un</strong> juego:</p>
-<ol>
-<li>Si el usuario es <code>root</code>, puede hacerlo (salvo ejecutar un fichero que no tenga ninguna <code>x</code>).</li>
-<li>Si es el propietario del fichero, aplica los permisos del propietario.</li>
-<li>Si no, y pertenece al grupo del fichero, aplica los del grupo.</li>
-<li>Si no, aplica los de otros.</li>
-</ol>
-<p>Por ejemplo, si un fichero tiene <code>---r--r--</code>, su propietario no puede leerlo aunque los demás sí: al ser el propietario, solo cuenta el primer juego.</p>
-<h2 id="cambiar-permisos-con-chmod-modo-simbolico">Cambiar permisos con <code>chmod</code>: modo simbólico<a class="headerlink" href="#cambiar-permisos-con-chmod-modo-simbolico" title="Permanent link">&para;</a></h2>
-<p><code>chmod [quien][acción][permisos] fichero</code></p>
+<p>Para saber qué permisos tiene un usuario sobre un fichero, mira primero si es el propietario: si lo es, se aplica el primer juego. Si no, mira si está en el grupo del fichero: se aplica el segundo. Si no es ninguna de las dos cosas, se aplica el tercero.</p>
+<h2 id="cambiar-permisos-con-chmod-usando-letras">Cambiar permisos con <code>chmod</code> usando letras<a class="headerlink" href="#cambiar-permisos-con-chmod-usando-letras" title="Permanent link">&para;</a></h2>
+<p><code>chmod [quién][+ - =][permisos] fichero</code></p>
 <ul>
 <li><strong>Quién:</strong> <code>u</code> propietario, <code>g</code> grupo, <code>o</code> otros, <code>a</code> todos.</li>
-<li><strong>Acción:</strong> <code>+</code> añade, <code>-</code> quita, <code>=</code> deja exactamente esos.</li>
-<li>Varias órdenes se separan con comas, sin espacios.</li>
+<li><code>+</code> añade, <code>-</code> quita, <code>=</code> deja exactamente esos permisos.</li>
 </ul>
 <table>
 <thead>
@@ -1045,8 +946,8 @@
 <td><code>rw-------</code></td>
 </tr>
 <tr>
-<td><code>chmod g+w,o= notas.txt</code></td>
-<td><code>rw-rw----</code></td>
+<td><code>chmod g+w notas.txt</code></td>
+<td><code>rw-rw-r--</code></td>
 </tr>
 <tr>
 <td><code>chmod a=r aviso.txt</code></td>
@@ -1054,14 +955,14 @@
 </tr>
 </tbody>
 </table>
-<h2 id="cambiar-permisos-con-chmod-modo-octal">Cambiar permisos con <code>chmod</code>: modo octal<a class="headerlink" href="#cambiar-permisos-con-chmod-modo-octal" title="Permanent link">&para;</a></h2>
-<p>Cada permiso vale un número: <code>r = 4</code>, <code>w = 2</code>, <code>x = 1</code>. Se suman para cada juego y se escriben tres cifras: propietario, grupo y otros.</p>
+<h2 id="cambiar-permisos-con-chmod-usando-numeros">Cambiar permisos con <code>chmod</code> usando números<a class="headerlink" href="#cambiar-permisos-con-chmod-usando-numeros" title="Permanent link">&para;</a></h2>
+<p>Cada permiso vale un número: <code>r = 4</code>, <code>w = 2</code>, <code>x = 1</code>. Se suman los de cada juego y se escriben tres cifras: propietario, grupo y otros.</p>
 <table>
 <thead>
 <tr>
-<th>Cifra</th>
+<th>Número</th>
 <th>Permisos</th>
-<th>Cifra</th>
+<th>Número</th>
 <th>Permisos</th>
 </tr>
 </thead>
@@ -1073,22 +974,16 @@
 <td><code>r--</code></td>
 </tr>
 <tr>
-<td>1</td>
-<td><code>--x</code></td>
 <td>5</td>
 <td><code>r-x</code></td>
-</tr>
-<tr>
-<td>2</td>
-<td><code>-w-</code></td>
 <td>6</td>
 <td><code>rw-</code></td>
 </tr>
 <tr>
-<td>3</td>
-<td><code>-wx</code></td>
 <td>7</td>
 <td><code>rwx</code></td>
+<td></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -1114,11 +1009,11 @@
 <tr>
 <td><code>chmod 755 f</code></td>
 <td><code>rwxr-xr-x</code></td>
-<td>Script o directorio público</td>
+<td>Script o directorio que todos pueden usar</td>
 </tr>
 <tr>
-<td><code>chmod 750 d</code></td>
-<td><code>rwxr-x---</code></td>
+<td><code>chmod 770 d</code></td>
+<td><code>rwxrwx---</code></td>
 <td>Directorio para el propietario y su grupo</td>
 </tr>
 <tr>
@@ -1128,8 +1023,8 @@
 </tr>
 </tbody>
 </table>
-<p><code>chmod -R</code> aplica el cambio a un directorio y a todo su contenido.</p>
-<h2 id="cambiar-propietario-y-grupo-chown-y-chgrp">Cambiar propietario y grupo: <code>chown</code> y <code>chgrp</code><a class="headerlink" href="#cambiar-propietario-y-grupo-chown-y-chgrp" title="Permanent link">&para;</a></h2>
+<p><code>chmod -R</code> cambia un directorio y todo lo que tiene dentro.</p>
+<h2 id="cambiar-propietario-y-grupo">Cambiar propietario y grupo<a class="headerlink" href="#cambiar-propietario-y-grupo" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1140,36 +1035,33 @@
 <tbody>
 <tr>
 <td><code>sudo chown juan informe.txt</code></td>
-<td>Cambia el propietario. Solo puede hacerlo root</td>
+<td>Cambia el propietario a <code>juan</code></td>
 </tr>
 <tr>
 <td><code>sudo chown juan:contables informe.txt</code></td>
-<td>Cambia propietario y grupo a la vez</td>
+<td>Cambia el propietario y el grupo a la vez</td>
 </tr>
 <tr>
-<td><code>chgrp contables informe.txt</code></td>
-<td>Cambia el grupo. Puede hacerlo el propietario si pertenece a ese grupo</td>
+<td><code>sudo chgrp contables informe.txt</code></td>
+<td>Cambia solo el grupo</td>
 </tr>
 <tr>
 <td><code>sudo chown -R juan:juan /home/juan</code></td>
-<td>Cambia todo un directorio y su contenido</td>
+<td>Cambia un directorio y todo su contenido</td>
 </tr>
 </tbody>
 </table>
-<h2 id="la-mascara-umask">La máscara: <code>umask</code><a class="headerlink" href="#la-mascara-umask" title="Permanent link">&para;</a></h2>
-<p>Los ficheros nuevos no se crean con todos los permisos: se les quitan los que indica la <strong>máscara</strong>. Con la <code>umask</code> habitual <code>0002</code>, los ficheros se crean con <code>664</code> (<code>rw-rw-r--</code>) y los directorios con <code>775</code>. Con <code>umask 0077</code> se crean privados (<code>600</code> y <code>700</code>). <code>umask</code> muestra la máscara actual y <code>umask 0027</code> la cambia hasta que cierres la sesión.</p>
 <h2 id="actividades-9">Actividades 9<a class="headerlink" href="#actividades-9" title="Permanent link">&para;</a></h2>
 <ol>
-<li>En <code>~/repaso</code>, crea <code>prueba.txt</code>. Escribe sus permisos en simbólico y en octal. Explícalos a partir de tu <code>umask</code>.</li>
-<li>Partiendo de <code>prueba.txt</code>, aplica estos cambios uno tras otro en modo simbólico y anota los permisos tras cada paso: quita todos los permisos a todos; da <code>rwx</code> al propietario; añade <code>x</code> al grupo; añade <code>r</code> a otros; quita <code>rw</code> al propietario; deja solo lectura para todos.</li>
-<li>Repite la actividad anterior en modo octal con un fichero <code>prueba2.txt</code>.</li>
-<li>Quita a <code>prueba.txt</code> el permiso de lectura del propietario, pero deja lectura al grupo y a otros. Intenta leerlo con <code>cat</code>. ¿Por qué no puedes, si "otros" sí pueden?</li>
-<li>Crea el script <code>hola.sh</code> con el contenido <code>echo Hola desde un script</code>. Ejecútalo con <code>./hola.sh</code>. ¿Qué error da? Arréglalo con <code>chmod</code>.</li>
-<li>Crea el directorio <code>secreto</code> con un fichero dentro. Quítale el permiso <code>r</code> (deja <code>x</code>) e intenta listarlo y leer el fichero. Después quítale <code>x</code> (deja <code>r</code>) y repite. Explica los resultados.</li>
-<li>Como <code>pepe</code>, crea en <code>/home/pepe</code> los ficheros <code>factura.txt</code> y <code>albaran.txt</code> con algo de texto. Haz que <code>maria</code> y <code>juan</code> puedan leer <code>factura.txt</code> pero no puedan ver que existe <code>albaran.txt</code>. Comprueba como <code>maria</code>.</li>
-<li>Como <code>pepe</code>, crea el directorio <code>/home/pepe/docs_contables</code> y asígnalo al grupo <code>contables</code> con <code>chgrp</code>. Ponle permisos para que los de <code>contables</code> puedan crear y borrar ficheros dentro y los demás no puedan ni entrar. Pruébalo con <code>juan</code> (de contables) y con <code>maria</code> (que no lo es).</li>
-<li>Como root, cambia el propietario de <code>/home/pepe/factura.txt</code> a <code>maria</code>. Después intenta, como <code>maria</code>, devolvérselo a <code>pepe</code> con <code>chown</code>. ¿Puede? ¿Por qué?</li>
-<li>Cambia tu <code>umask</code> para que los ficheros nuevos solo los pueda leer y escribir el propietario. Crea un fichero y un directorio y comprueba sus permisos.</li>
+<li>En <code>~/repaso</code>, crea <code>prueba.txt</code> y mira sus permisos con <code>ls -l</code>. Escríbelos con letras y con números.</li>
+<li>Aplica estos cambios uno detrás de otro con letras y anota los permisos después de cada uno: quita todos los permisos a todos; da <code>rwx</code> al propietario; añade <code>x</code> al grupo; añade <code>r</code> a otros; deja solo lectura para todos.</li>
+<li>Haz los mismos cambios con números sobre un fichero <code>prueba2.txt</code>.</li>
+<li>Crea el script <code>hola.sh</code> con la línea <code>echo Hola desde un script</code>. Ejecútalo con <code>./hola.sh</code>. ¿Qué error da? Arréglalo con <code>chmod</code>.</li>
+<li>Quítate el permiso de lectura de <code>prueba.txt</code> e intenta verlo con <code>cat</code>. Devuélvetelo.</li>
+<li>Crea el directorio <code>secreto</code> con un fichero dentro. Quítale todos los permisos e intenta entrar con <code>cd</code> y listarlo con <code>ls</code>. Devuélvele los permisos.</li>
+<li>Como <code>pepe</code>, crea en su directorio personal los ficheros <code>factura.txt</code> y <code>privado.txt</code>. Haz que <code>maria</code> pueda leer <code>factura.txt</code> pero no <code>privado.txt</code>. Compruébalo entrando como <code>maria</code> (pista: <code>maria</code> también necesita poder entrar en el directorio de <code>pepe</code>).</li>
+<li>Crea con <code>sudo</code> el directorio <code>/srv/contables</code>. Cambia su grupo a <code>contables</code> y ponle permisos para que el propietario y los usuarios de <code>contables</code> puedan hacer de todo y los demás no puedan entrar. Pruébalo con <code>pepe</code> (de contables) y con <code>maria</code> (que no lo es).</li>
+<li>Cambia el propietario de <code>/srv/contables</code> a <code>pepe</code> con <code>chown</code>. Comprueba el cambio con <code>ls -ld /srv/contables</code>.</li>
 </ol>
 
 
@@ -1223,13 +1115,13 @@
         
         
           
-          <a href="../10-permisos-especiales/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: 10. Permisos especiales: SUID, SGID y sticky bit">
+          <a href="../10-actividad-final/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: Actividad final: la oficina de una empresa">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Siguiente
               </span>
               <div class="md-ellipsis">
-                10. Permisos especiales: SUID, SGID y sticky bit
+                Actividad final: la oficina de una empresa
               </div>
             </div>
             <div class="md-footer__button md-icon">

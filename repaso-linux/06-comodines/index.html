@@ -291,8 +291,6 @@
       
         
       
-        
-      
     
     
     
@@ -686,35 +684,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../10-permisos-especiales/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    10. Permisos especiales: SUID, SGID y sticky bit
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../11-actividad-final/" class="md-nav__link">
+      <a href="../10-actividad-final/" class="md-nav__link">
         
   
   
@@ -854,12 +824,6 @@
 <td><code>ls [0-9]*</code></td>
 <td>ficheros que empiezan por número</td>
 </tr>
-<tr>
-<td><code>[!abc]</code></td>
-<td>Un carácter que no sea de los indicados</td>
-<td><code>ls *[!0-9]</code></td>
-<td>ficheros que no acaban en número</td>
-</tr>
 </tbody>
 </table>
 <p>Los comodines no coinciden con los ficheros ocultos (los que empiezan por <code>.</code>) salvo que el patrón empiece por punto: <code>ls .b*</code>.</p>
@@ -867,7 +831,7 @@
 <ul>
 <li>Entre comillas simples <code>'...'</code> no se interpreta nada: <code>echo '*'</code> muestra un asterisco.</li>
 <li>Entre comillas dobles <code>"..."</code> no se interpretan los comodines, pero sí las variables: <code>echo "Soy $USER"</code>.</li>
-<li>La barra invertida <code>\</code> anula el símbolo siguiente: <code>echo \*</code>. Al final de línea sirve para seguir escribiendo el comando en la línea siguiente.</li>
+<li>La barra invertida <code>\</code> anula el símbolo siguiente: <code>echo \*</code>.</li>
 </ul>
 <h2 id="llaves">Llaves<a class="headerlink" href="#llaves" title="Permanent link">&para;</a></h2>
 <p>Las llaves <code>{}</code> generan varias palabras a partir de una parte fija y una lista. A diferencia de los comodines, no necesitan que los ficheros existan, así que sirven para crearlos:</p>
@@ -883,7 +847,6 @@
 <li>Lista <code>a1</code> y <code>a3</code>, pero no <code>a2</code>, con un solo patrón.</li>
 <li>Lista las fotos de un solo dígito.</li>
 <li>Lista los ficheros que se llaman <code>datos</code> con cualquier extensión.</li>
-<li>Lista los que <strong>no</strong> empiezan por <code>a</code> ni por <code>b</code>.</li>
 <li>Ejecuta <code>echo *</code> y <code>ls *</code>. ¿Aparece <code>.oculto</code>? ¿Cómo lo listarías con un patrón?</li>
 <li>Ejecuta <code>echo '*'</code>, <code>echo "*"</code>, <code>echo \*</code> y <code>echo *</code>. Explica cada resultado.</li>
 <li>Con un solo comando, crea los directorios <code>clientes/{madrid,valencia,sevilla}/{2025,2026}</code>. Compruébalo con <code>tree</code> o <code>ls -R</code>.</li>
