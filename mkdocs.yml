@@ -1,0 +1,60 @@
+site_name: "Sistemas Operativos en Red"
+site_description: Materiales del módulo Sistemas Operativos en Red (2º SMX)
+docs_dir: docs
+
+theme:
+  name: material
+  language: es
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - navigation.footer
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Modo oscuro
+    - scheme: slate
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Modo claro
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+
+extra_css:
+  - css/extra.css
+
+nav:
+  - Inicio: index.md
+  - Repaso de Linux:
+      - repaso-linux/index.md
+      - "1. El terminal y los comandos": repaso-linux/01-terminal.md
+      - "2. Directorios y rutas": repaso-linux/02-directorios.md
+      - "3. Trabajar con ficheros": repaso-linux/03-ficheros.md
+      - "4. Enlaces duros y simbólicos": repaso-linux/04-enlaces.md
+      - "5. Entrada, salida, redirecciones y tuberías": repaso-linux/05-redirecciones.md
+      - "6. Comodines y llaves": repaso-linux/06-comodines.md
+      - "7. Usuarios y grupos": repaso-linux/07-usuarios-grupos.md
+      - "8. Gestionar usuarios y grupos": repaso-linux/08-gestion-usuarios.md
+      - "9. Permisos": repaso-linux/09-permisos.md
+      - "10. Permisos especiales: SUID, SGID y sticky bit": repaso-linux/10-permisos-especiales.md
+      - "Actividad final: la oficina de una empresa": repaso-linux/11-actividad-final.md
