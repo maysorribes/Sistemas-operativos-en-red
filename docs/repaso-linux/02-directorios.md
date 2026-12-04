@@ -28,7 +28,6 @@ Con `..` subes un nivel. Si estás en `/home/alumno/Documentos`, la ruta `../Des
 | `cd ruta` | Cambia de directorio | `cd /etc` |
 | `cd` o `cd ~` | Vuelve a tu directorio personal | `cd` |
 | `cd ..` | Sube al directorio padre | `cd ../..` (sube dos) |
-| `cd -` | Vuelve al directorio en el que estabas antes | `cd -` |
 | `ls` | Lista el contenido de un directorio | `ls /var/log` |
 | `mkdir` | Crea un directorio. Con `-p` crea también los intermedios que falten | `mkdir -p proyecto/docs/2026` |
 | `rmdir` | Borra un directorio, solo si está vacío | `rmdir docs` |
@@ -45,8 +44,6 @@ Con `..` subes un nivel. Si estás en `/home/alumno/Documentos`, la ruta `../Des
 | `-t` | Ordena por fecha de modificación, los más nuevos primero |
 | `-r` | Invierte el orden |
 | `-R` | Lista también el contenido de los subdirectorios |
-| `-i` | Muestra el número de inodo de cada fichero |
-| `-d` | Muestra el directorio en sí, no su contenido (`ls -ld /tmp`) |
 
 ## Actividades 2
 

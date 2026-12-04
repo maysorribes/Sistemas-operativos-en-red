@@ -35,7 +35,6 @@ comando [opciones] [argumentos]
 | --- | --- |
 | ++ctrl+c++ | Interrumpe el comando que se está ejecutando |
 | ++ctrl+d++ | Marca el final de los datos que escribes por teclado; en el prompt vacío, cierra la sesión |
-| ++ctrl+z++ | Detiene (pausa) el comando, sin terminarlo |
 | ++tab++ | Autocompleta nombres de comandos, ficheros y directorios. Dos pulsaciones muestran las opciones posibles |
 | ++arrow-up++ / ++arrow-down++ | Recorren el historial de comandos ya escritos |
 | ++ctrl+l++ | Limpia la pantalla (igual que `clear`) |
@@ -50,8 +49,6 @@ Si un comando funciona, muchas veces no muestra nada. Si algo falla, sí muestra
 
 - `man comando` abre el manual del comando. Te mueves con las flechas o la barra espaciadora, buscas con `/palabra` y sales con `q`.
 - `comando --help` muestra un resumen más corto de sus opciones.
-
-En la línea SYNOPSIS del manual, lo que va entre corchetes `[ ]` es opcional, los puntos suspensivos `...` indican que se puede repetir y la barra `|` separa opciones que no se pueden usar a la vez. Por ejemplo, `ls [OPTION]... [FILE]...` significa que `ls` puede llevar cero o más opciones y cero o más ficheros.
 
 ## Actividades 1
 

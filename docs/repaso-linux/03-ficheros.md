@@ -25,9 +25,7 @@ Tres opciones útiles para `cp`, `mv` y `rm`: `-i` pregunta antes de sobrescribi
 | `more fichero` | Como `less`, pero solo avanza |
 | `head fichero` | Muestra las 10 primeras líneas. `head -n 3` muestra las 3 primeras |
 | `tail fichero` | Muestra las 10 últimas líneas. `tail -n 3` muestra las 3 últimas; `tail -n +3` muestra desde la línea 3 hasta el final |
-| `tail -f fichero` | Sigue mostrando las líneas nuevas que se añaden. Muy útil con los logs. Se sale con ++ctrl+c++ |
 | `wc fichero` | Cuenta líneas, palabras y caracteres. `wc -l` solo cuenta líneas |
-| `file fichero` | Dice qué tipo de fichero es (texto, imagen, ejecutable…) |
 
 ## Nombres de ficheros
 

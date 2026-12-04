@@ -17,11 +17,9 @@ Como la salida normal y los errores van por canales distintos, se pueden separar
 | `>` | Envía la salida a un fichero. Si existe, **borra** su contenido antes | `ls -l > listado.txt` |
 | `>>` | Añade la salida al final del fichero | `date >> registro.txt` |
 | `2>` | Envía los errores a un fichero | `ls /noexiste 2> errores.txt` |
-| `2>>` | Añade los errores al final del fichero | `find / -name '*.conf' 2>> errores.txt` |
 | `&>` | Envía salida y errores al mismo fichero | `ls /etc /noexiste &> todo.txt` |
 | `2> /dev/null` | Descarta los errores (`/dev/null` es un "agujero negro") | `find / -name passwd 2> /dev/null` |
 | `<` | El comando lee de un fichero en vez de del teclado | `sort < nombres.txt` |
-| `>&2` | Envía la salida normal al canal de errores | `echo "Falta un dato" >&2` |
 
 **Cuidado:** el shell prepara la redirección antes de ejecutar el comando. Por eso `sort lista.txt > lista.txt` deja el fichero **vacío**: `>` lo vacía primero y `sort` ya no encuentra nada que ordenar. Guarda el resultado en otro fichero.
 
@@ -47,10 +45,8 @@ Un filtro lee líneas, las transforma y las escribe. Son los comandos que más s
 | `cut` | Extrae campos (`-d` separador, `-f` campos) o caracteres (`-c`) | `cut -d: -f1,7 /etc/passwd` |
 | `tr` | Cambia o borra caracteres | `tr a-z A-Z` |
 | `wc` | Cuenta líneas (`-l`), palabras (`-w`) o caracteres (`-c`) | <code>who &#124; wc -l</code> |
-| `paste` | Une línea a línea varios ficheros | `paste nombres.txt notas.txt` |
-| `tee fichero` | Escribe en un fichero y deja pasar los datos a la pantalla | <code>ls &#124; tee lista.txt</code> |
 
-Opciones útiles de `grep`: `-i` no distingue mayúsculas, `-v` muestra las líneas que **no** coinciden, `-c` cuenta las líneas, `-n` numera las líneas, `-r` busca dentro de un directorio y sus subdirectorios, `-l` muestra solo el nombre de los ficheros que coinciden.
+Opciones útiles de `grep`: `-i` no distingue mayúsculas, `-v` muestra las líneas que **no** coinciden, `-c` cuenta las líneas y `-n` las numera.
 
 ## Actividades 5
 
@@ -63,5 +59,5 @@ Opciones útiles de `grep`: `-i` no distingue mayúsculas, `-v` muestra las lín
 7. Muestra la línea 3 de `/etc/passwd` con una tubería.
 8. Con `/etc/passwd`: cuenta cuántos usuarios hay; muestra solo el nombre y el shell de cada uno; muestra solo los que usan `/bin/bash`.
 9. Muestra en mayúsculas el contenido de `colores.txt`.
-10. Crea `mifichero` con 6 líneas numeradas (`línea 1`, `línea 2`…). Guarda en `mitad.txt` la primera mitad. Guarda en `impares.txt` las líneas impares (pista: `grep` o `sed -n '1~2p'`).
+10. Crea `mifichero` con 6 líneas numeradas (`línea 1`, `línea 2`…). Guarda en `mitad.txt` la primera mitad. Guarda en `final.txt` las dos últimas.
 11. Ejecuta `sort ciudades.txt > ciudades.txt`. ¿Qué contiene ahora el fichero? Explica por qué. Ordénalo correctamente.

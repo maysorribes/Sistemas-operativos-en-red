@@ -26,5 +26,4 @@ Este tema repasa lo que necesitas de Linux antes de administrar un servidor en r
 7. [Usuarios y grupos](07-usuarios-grupos.md)
 8. [Gestionar usuarios y grupos](08-gestion-usuarios.md)
 9. [Permisos](09-permisos.md)
-10. [Permisos especiales: SUID, SGID y sticky bit](10-permisos-especiales.md)
-11. [Actividad final: la oficina de una empresa](11-actividad-final.md)
+10. [Actividad final: la oficina de una empresa](10-actividad-final.md)

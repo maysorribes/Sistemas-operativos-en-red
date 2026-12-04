@@ -56,5 +56,4 @@ nav:
       - "7. Usuarios y grupos": repaso-linux/07-usuarios-grupos.md
       - "8. Gestionar usuarios y grupos": repaso-linux/08-gestion-usuarios.md
       - "9. Permisos": repaso-linux/09-permisos.md
-      - "10. Permisos especiales: SUID, SGID y sticky bit": repaso-linux/10-permisos-especiales.md
-      - "Actividad final: la oficina de una empresa": repaso-linux/11-actividad-final.md
+      - "Actividad final: la oficina de una empresa": repaso-linux/10-actividad-final.md

@@ -8,7 +8,6 @@ Los comodines permiten nombrar muchos ficheros a la vez por un patrón. Los sust
 | `?` | Un carácter cualquiera, exactamente uno | `ls tema?.pdf` | `tema1.pdf`, `temaA.pdf` |
 | `[abc]` | Un carácter de los indicados | `ls aula[12]` | `aula1`, `aula2` |
 | `[a-z]` | Un carácter del rango | `ls [0-9]*` | ficheros que empiezan por número |
-| `[!abc]` | Un carácter que no sea de los indicados | `ls *[!0-9]` | ficheros que no acaban en número |
 
 Los comodines no coinciden con los ficheros ocultos (los que empiezan por `.`) salvo que el patrón empiece por punto: `ls .b*`.
 
@@ -16,7 +15,7 @@ Los comodines no coinciden con los ficheros ocultos (los que empiezan por `.`) s
 
 - Entre comillas simples `'...'` no se interpreta nada: `echo '*'` muestra un asterisco.
 - Entre comillas dobles `"..."` no se interpretan los comodines, pero sí las variables: `echo "Soy $USER"`.
-- La barra invertida `\` anula el símbolo siguiente: `echo \*`. Al final de línea sirve para seguir escribiendo el comando en la línea siguiente.
+- La barra invertida `\` anula el símbolo siguiente: `echo \*`.
 
 ## Llaves
 
@@ -37,8 +36,7 @@ Crea un directorio `~/repaso/comodines`, entra en él y crea estos ficheros con 
 3. Lista `a1` y `a3`, pero no `a2`, con un solo patrón.
 4. Lista las fotos de un solo dígito.
 5. Lista los ficheros que se llaman `datos` con cualquier extensión.
-6. Lista los que **no** empiezan por `a` ni por `b`.
-7. Ejecuta `echo *` y `ls *`. ¿Aparece `.oculto`? ¿Cómo lo listarías con un patrón?
-8. Ejecuta `echo '*'`, `echo "*"`, `echo \*` y `echo *`. Explica cada resultado.
-9. Con un solo comando, crea los directorios `clientes/{madrid,valencia,sevilla}/{2025,2026}`. Compruébalo con `tree` o `ls -R`.
-10. Mueve con un solo comando todas las fotos a un directorio nuevo llamado `imagenes`.
+6. Ejecuta `echo *` y `ls *`. ¿Aparece `.oculto`? ¿Cómo lo listarías con un patrón?
+7. Ejecuta `echo '*'`, `echo "*"`, `echo \*` y `echo *`. Explica cada resultado.
+8. Con un solo comando, crea los directorios `clientes/{madrid,valencia,sevilla}/{2025,2026}`. Compruébalo con `tree` o `ls -R`.
+9. Mueve con un solo comando todas las fotos a un directorio nuevo llamado `imagenes`.
